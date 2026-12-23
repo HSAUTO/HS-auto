@@ -199,10 +199,10 @@ if(!f)return;
 f.addEventListener('submit',async function(e){
  e.preventDefault();button.disabled=true;status.textContent='Envoi en cours…';
  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const data=await r.json();
- if(r.ok&&data.success){status.textContent='Votre demande a bien été envoyée. HS AUTO vous recontactera.';f.reset();}
+ if(r.ok&&data.success){status.textContent='Votre demande a bien été envoyée. HS AUTO vous recontactera.';if(window.hsautoTrackLead)window.hsautoTrackLead();f.reset();}
  else status.textContent='L’envoi n’a pas abouti. Merci de réessayer ou de nous appeler.';
  }catch(err){status.textContent='Problème de connexion. Merci de réessayer ou de nous appeler.';}
  finally{button.disabled=false;}
 });
 })();
-</script><a class="hs-call-float" href="tel:+33773569359" aria-label="Appeler HS AUTO au 07 73 56 93 59">📞 Appeler HS AUTO · 07 73 56 93 59</a></body></html>
+</script><a class="hs-call-float" href="tel:+33773569359" aria-label="Appeler HS AUTO au 07 73 56 93 59">📞 Appeler HS AUTO · 07 73 56 93 59</a><script src="./hsauto-cookies.js" defer></script></body></html>
