@@ -31,6 +31,7 @@
     updateManageButton();
     var banner = document.getElementById('hs-cookie-banner');
     if (banner) banner.remove();
+    updateManageButton();
   }
 
   function enableAds() {
@@ -74,7 +75,7 @@
 
   function updateManageButton() {
     var button = document.getElementById('hs-cookie-manage');
-    if (button) button.hidden = false;
+    if (button) button.hidden = !choice || !!document.getElementById('hs-cookie-banner');
   }
 
   function showBanner() {
@@ -95,6 +96,7 @@
         '</div>' +
       '</div>';
     document.body.appendChild(banner);
+    updateManageButton();
     document.getElementById('hs-cookie-accept').addEventListener('click', function () { saveChoice('accepted'); });
     document.getElementById('hs-cookie-reject').addEventListener('click', function () { saveChoice('rejected'); });
   }
